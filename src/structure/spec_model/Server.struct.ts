@@ -229,7 +229,7 @@ export class ServerStructure extends BaseModelStructure<Server> {
                 const fileModules = await fileStruct.getSpecModel()
                 modules.push(...fileModules)
 
-                accumulator.push({
+                const serverEntry: any = {
                     id: match[1],
                     name: serverMeta.meta.name,
                     description: serverMeta.meta.description,
@@ -242,7 +242,13 @@ export class ServerStructure extends BaseModelStructure<Server> {
                     autoconnect: serverMeta.meta.autoconnect,
                     javaOptions: serverMeta.meta.javaOptions,
                     modules
-                })
+                }
+
+                if(serverMeta.meta.allowedUserUUID) {
+                    serverEntry.allowedUserUUID = serverMeta.meta.allowedUserUUID
+                }
+
+                accumulator.push(serverEntry as Server)
 
             } else {
                 this.logger.warn(`Path ${file} in server directory is not a directory!`)

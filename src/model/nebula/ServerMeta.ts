@@ -33,7 +33,8 @@ export function getDefaultServerMeta(id: string, version: string, options?: Serv
                 largeImageKey: '<FILL IN OR REMOVE DISCORD OBJECT>'
             },
             mainServer: false,
-            autoconnect: false
+            autoconnect: false,
+            allowedUserUUID: []
         }
     }
 
@@ -72,6 +73,11 @@ export interface ServerMeta {
         mainServer: Server['mainServer']
         autoconnect: Server['autoconnect']
         javaOptions?: Server['javaOptions']
+        /**
+         * Optional list of Minecraft user UUIDs allowed to see this server.
+         * Use canonical UUID strings without dashes, or with dashes as you prefer.
+         */
+        allowedUserUUID?: string[]
     }
 
     /**
